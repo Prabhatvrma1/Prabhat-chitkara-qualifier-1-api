@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Chitkara API</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test Chitkara Qualifier 1 API</h1>
+    <p><strong>API URL:</strong> https://prabhat-chitkara-qualifier-1-api.vercel.app</p>
+
+    <h2>Test Endpoints:</h2>
+
+    <button onclick="testHealth()">Test Health</button>
+    <button onclick="testFibonacci()">Test Fibonacci</button>
+    <button onclick="testPrime()">Test Prime</button>
+    <button onclick="testLCM()">Test LCM</button>
+    <button onclick="testHCF()">Test HCF</button>
+    <button onclick="testAI()">Test AI</button>
+    <button onclick="testEmptyLCM()" style="background: #ff6b6b; color: white;">Test Empty LCM (should fail)</button>
+
+    <div id="result" class="result"></div>
+
+    <script>
+        const API_URL = 'https://prabhat-chitkara-qualifier-1-api.vercel.app';
+
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                showResult('Health Check', data, response.status);
+            } catch (error) {
+                showResult('Health Check', error.message, 'ERROR');
+            }
+        }
+
+        async function testFibonacci() {
+            await testPost({ fibonacci: 7 }, 'Fibonacci');
+        }
+
+        async function testPrime() {
+            await testPost({ prime: [2, 4, 7, 9, 11] }, 'Prime');
+        }
+
+        async function testLCM() {
+            await testPost({ lcm: [12, 18, 24] }, 'LCM');
+        }
+
+        async function testHCF() {
+            await testPost({ hcf: [24, 36, 60] }, 'HCF');
+        }
+
+        async function testAI() {
+            await testPost({ AI: "Capital of India" }, 'AI');
+        }
+
+        async function testEmptyLCM() {
+            await testPost({ lcm: [] }, 'Empty LCM Array');
+        }
+
+        async function testPost(body, name) {
+            try {
+                const response = await fetch(`${API_URL}/bfhl`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await response.json();
+                showResult(name, data, response.status);
+            } catch (error) {
+                showResult(name, error.message, 'ERROR');
+            }
+        }
+
+        function showResult(name, data, status) {
+            document.getElementById('result').innerHTML =
+                `<h3>${name} - Status: ${status}</h3>
+                <pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+    </script>
+</body>
+
+</html>
