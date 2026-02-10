@@ -1,0 +1,16 @@
+# Environment variables
+.env
+
+# Dependencies
+node_modules/
+
+# Test files
+test_*.js
+test_*.txt
+gemini_*.txt
+models_list.txt
+server.log
+
+# OS files
+.DS_Store
+Thumbs.db
