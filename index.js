@@ -123,6 +123,13 @@ app.post('/bfhl', async (req, res) => {
                     message: "Invalid input for lcm. Must be an array."
                 });
             }
+            if (body.lcm.length === 0) {
+                return res.status(400).json({
+                    is_success: false,
+                    official_email: OFFICIAL_EMAIL,
+                    message: "Invalid input for lcm. Array cannot be empty."
+                });
+            }
             data = getLCM(body.lcm);
         } else if (key === 'hcf') {
             if (!Array.isArray(body.hcf)) {
@@ -130,6 +137,13 @@ app.post('/bfhl', async (req, res) => {
                     is_success: false,
                     official_email: OFFICIAL_EMAIL,
                     message: "Invalid input for hcf. Must be an array."
+                });
+            }
+            if (body.hcf.length === 0) {
+                return res.status(400).json({
+                    is_success: false,
+                    official_email: OFFICIAL_EMAIL,
+                    message: "Invalid input for hcf. Array cannot be empty."
                 });
             }
             data = getHCF(body.hcf);
